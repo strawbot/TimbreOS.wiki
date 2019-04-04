@@ -32,4 +32,6 @@ Here is an example of how one machine and a timeout can be combined to create a 
 		activate(blinkBlink);
 	}
 
+Latest additions include the TEA interface and associated machinery. More to follow...
+
 Website: http://timbreworks.dlinkddns.com/timbreworks/
