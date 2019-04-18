@@ -49,6 +49,17 @@ Latest additions include the TEA interface and associated machinery. One pattern
 		state = sm[state].next;
 	}
 
+Or:
+
+	void blinkBlink(void)
+	{
+		greenOff();
+		after(700 TO_MSECS, greenOn};
+		after(800 TO_MSECS, greenOff};
+		after(900 TO_MSECS, greenOn};
+		after(1000 TO_MSECS, blinkBlink};
+	}
+
 More to follow...
 
 Website: http://timbreworks.dlinkddns.com/timbreworks/
