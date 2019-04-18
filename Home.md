@@ -57,7 +57,7 @@ Or:
 		after(700 TO_MSECS, greenOn};
 		after(800 TO_MSECS, greenOff};
 		after(900 TO_MSECS, greenOn};
-		after(1000 TO_MSECS, blinkBlink};
+		every(1000 TO_MSECS, blinkBlink};
 	}
 
 More to follow...
