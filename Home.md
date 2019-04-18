@@ -32,6 +32,23 @@ Here is an example of how one machine and a timeout can be combined to create a 
 		activate(blinkBlink);
 	}
 
-Latest additions include the TEA interface and associated machinery. More to follow...
+Latest additions include the TEA interface and associated machinery. One pattern for the above example for low power using this interface is:
+
+	void blinkBlink(void)
+	{
+		static int state = 0;
+		static struct {machine action; Long time; int next; } sm[] =
+		{	{initLed,  100 TO_MSECS,	1},
+			{greenOff,	700 TO_MSECS, 	2},
+			{greenOn,	100 TO_MSECS,	3},
+			{greenOff,	100 TO_MSECS,	4},
+			{greenOn,	100 TO_MSECS,	1}};
+
+		sm[state].action();
+		after(sm[state].time, blinkBlink);
+		state = sm[state].next;
+	}
+
+More to follow...
 
 Website: http://timbreworks.dlinkddns.com/timbreworks/
